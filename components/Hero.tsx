@@ -1,6 +1,6 @@
-import Image from 'next/image'
 import type { Vehicle } from '@/lib/types'
 import CTAButton from './CTAButton'
+import HeroVideo from './HeroVideo'
 
 interface HeroProps {
   vehicle: Vehicle
@@ -12,8 +12,8 @@ interface HeroProps {
  * >>> TEXT HIER ANPASSEN: Headline und Untertitel stehen bewusst in dieser
  * Komponente, da sie die Marke tragen und nicht fahrzeugabhängig sind.
  *
- * Ein Video statt des Bildes: <Image> durch ein <video> mit autoPlay, muted,
- * loop und playsInline ersetzen und ein poster-Bild hinterlegen.
+ * Im Hintergrund läuft ein Video (public/videos/hero.mp4). Das Poster ist
+ * dessen erstes Bild — so springt nichts, wenn der Film zu laufen beginnt.
  */
 export default function Hero({ vehicle }: HeroProps) {
   return (
@@ -25,44 +25,31 @@ export default function Hero({ vehicle }: HeroProps) {
        `flex-col`, weil das Bild auf dem Handy als Band im Fluss oben steht
        (siehe unten) und der Text darunter beginnt. */
     <section className="relative flex h-[100svh] min-h-[34rem] w-full flex-col overflow-hidden bg-ink">
-      {/* DAS BILD — zwei Auftritte:
+      {/* DAS VIDEO — zwei Auftritte:
 
           Ab sm liegt es formatfüllend im Hintergrund, die Schrift steht
-          darauf. So war es überall.
+          darauf.
 
-          Auf dem Handy geht das nicht auf: Der Rahmen ist dort etwa 0,46
-          breit wie hoch, die Aufnahme aber 1,5 — `object-cover` zeigte
-          keine 30 % der Bildbreite. Vom Wagen, der quer durchs Bild steht,
-          blieb die Tür. Deshalb steht das Bild hier als Band in seinem
-          eigenen 3:2-Format oben und läuft nach unten in den dunklen Grund
-          aus; die Schrift sitzt darunter.
+          Auf dem Handy steht es als Band oben und läuft nach unten in den
+          dunklen Grund aus; die Schrift sitzt darunter. Formatfüllend würde
+          `object-cover` auf einem Hochkant-Bildschirm keine 20 % der
+          Bildbreite zeigen — vom Wagen, der durchs Bild fährt, bliebe nichts.
+          Im vollen Kinoformat (1920 × 804, 2,39 : 1) wäre das Band dagegen
+          nur 160 px hoch. 16 : 10 zeigt zwei Drittel der Breite, der Wagen
+          fährt trotzdem ganz durch.
 
           Bewusst ohne `shrink-0`: Reicht die Höhe nicht (kurze Geräte),
-          darf das Band schmaler werden. Beschnitten wird dann oben und
-          unten — Himmel und Asphalt — statt links und rechts, wo der Wagen
-          steht. */}
-      <div className="relative aspect-[3/2] min-h-[9rem] w-full sm:absolute sm:inset-0 sm:aspect-auto sm:min-h-0">
-        {/* `relative`, weil <Image fill> einen positionierten Elter braucht. */}
-        <div className="hero-drift relative h-full w-full">
-          {/* Die Aufnahme ist um etwa ein Drittel Grad verkantet, rechte Seite
-              zu hoch. Zwei unabhängige Messungen am Bild stimmen überein: die
-              Unterkante der Karosserie steigt um 0,37 Grad nach rechts an, und
-              die Dachlinie der Neuen Burg ist zwar ein Bogen (halbrunde
-              Fassade), ihre Spiegelpunkte liegen rechts aber durchweg 6 bis
-              17 px höher als links — das entspricht 0,36 Grad.
-
-              `scale` ist nötig, damit beim Drehen keine leeren Ecken in den
-              Rahmen laufen; 1,012 deckt alle hier vorkommenden Seiten-
-              verhältnisse mit Reserve ab. */}
-          <Image
-            src={vehicle.heroImage.src}
-            alt={vehicle.heroImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="rotate-[0.36deg] scale-[1.012] object-cover"
-          />
-        </div>
+          darf das Band schmaler werden. */}
+      <div className="relative aspect-[16/10] min-h-[9rem] w-full sm:absolute sm:inset-0 sm:aspect-auto sm:min-h-0">
+        {/* Der leichte Filter: etwas entsättigt und gedämpft, damit das
+            Video wie ein Film wirkt und nicht wie ein Handyclip — und die
+            weiße Schrift auch über dem hellen Abendhimmel trägt. */}
+        <HeroVideo
+          src="/videos/hero.mp4"
+          poster="/videos/hero-poster.jpg"
+          className="absolute inset-0 h-full w-full object-cover [filter:saturate(0.85)_contrast(1.05)_brightness(0.92)]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
 
         {/* Weicher Übergang der Bildunterkante in den dunklen Grund — sonst
             stünde dort auf dem Handy eine harte Kante. */}
@@ -81,9 +68,8 @@ export default function Hero({ vehicle }: HeroProps) {
         />
       </div>
 
-      {/* Abdunklung nur dort, wo Schrift auf dem Bild liegt — also ab sm.
-          Auf dem Handy steht die Schrift auf dem dunklen Grund und das Bild
-          bleibt unverfälscht hell. */}
+      {/* Zusätzliche Abdunklung nur dort, wo Schrift auf dem Video liegt —
+          also ab sm. Auf dem Handy steht die Schrift auf dem dunklen Grund. */}
       <div
         aria-hidden="true"
         className="absolute inset-0 hidden bg-gradient-to-b from-ink/55 via-ink/25 to-ink/85 sm:block"
