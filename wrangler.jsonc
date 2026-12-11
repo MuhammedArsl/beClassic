@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
+  // Hülle um .open-next/worker.js — bedient /videos/* mit Range-Anfragen,
+  // die iOS Safari für Videos braucht. Siehe worker.ts.
+  "main": "worker.ts",
   "name": "beclassic",
   "compatibility_date": "2026-08-17",
   // nodejs_compat: lib/mail.ts und lib/ics.ts benutzen Buffer.
@@ -10,7 +12,13 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Diese Pfade gehen zuerst an den Worker statt direkt an die Asset-
+    // Auslieferung, die keine Range-Anfragen beantwortet.
+    "run_worker_first": ["/videos/*"],
+    // Von OpenNext verlangt, sobald run_worker_first gesetzt ist: Dateien
+    // nur unter ihrem exakten Pfad ausliefern, wie Next.js selbst.
+    "html_handling": "none"
   },
   // Bildoptimierung von next/image über Cloudflare.
   "images": {

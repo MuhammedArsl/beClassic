@@ -28,6 +28,9 @@ export default function HeroVideo({
     const video = ref.current
     if (!video) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    // Ausdrücklich auch als Eigenschaft: iOS entscheidet über Autoplay am
+    // Element, nicht am Attribut im HTML.
+    video.muted = true
     const apply = () => {
       if (reduce.matches) video.pause()
       // play() liefert ein Promise, das bei blockiertem Autoplay (Strom-
@@ -35,8 +38,15 @@ export default function HeroVideo({
       else video.play().catch(() => {})
     }
     apply()
+    // Kam der erste Versuch zu früh (noch keine Daten), sobald das Video
+    // abspielbereit ist, noch einmal — sonst stünde bis zum Neuladen das
+    // Poster da.
+    video.addEventListener('canplay', apply, { once: true })
     reduce.addEventListener('change', apply)
-    return () => reduce.removeEventListener('change', apply)
+    return () => {
+      video.removeEventListener('canplay', apply)
+      reduce.removeEventListener('change', apply)
+    }
   }, [])
 
   return (
