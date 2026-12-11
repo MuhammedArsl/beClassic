@@ -30,7 +30,7 @@ export default function LoginForm() {
         return
       }
 
-      // Zurück zum ursprünglich angefragten Pfad (siehe middleware.ts).
+      // Zurück zum ursprünglich angefragten Pfad (siehe proxy.ts).
       const target = searchParams.get('weiter') ?? '/admin'
       // Der Serverzustand kennt das neue Cookie noch nicht — ohne refresh
       // käme eine zwischengespeicherte Fassung der Seite zurück.

@@ -271,7 +271,13 @@ Laufzeit läuft wie später die Live-Seite.
 
 Das ist die Stelle, an der es still schiefgeht, wenn man es verwechselt.
 
-**Zur Laufzeit gelesen** — als Secret in Cloudflare hinterlegen:
+**Zur Laufzeit gelesen** — als Secret in Cloudflare hinterlegen. Sie
+kommen **nur** von dort: `scripts/cf-build.mjs` hält sie beim Bauen
+zurück, weil OpenNext sonst jeden Wert aus `.env.local` im Klartext in den
+Worker schreibt (nachgemessen in `.open-next/cloudflare/next-env.mjs`).
+Nach dem Build prüft das Skript das Artefakt und bricht ab, falls doch
+ein Geheimnis darin steht. `cf:deploy` sieht vorher außerdem nach, ob die
+Pflicht-Secrets in Cloudflare gesetzt sind (`scripts/cf-secrets-check.mjs`).
 
 ```bash
 npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY

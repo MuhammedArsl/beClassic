@@ -4,10 +4,10 @@ import { SESSION_COOKIE, verifySessionToken } from '@/lib/admin-auth'
 /**
  * Schützt das Dashboard.
  *
- * Die Prüfung sitzt bewusst in der Middleware und nicht erst in den Seiten:
+ * Die Prüfung sitzt bewusst im Proxy (bis Next 15 „Middleware") und nicht erst in den Seiten:
  * So kommt eine nicht angemeldete Anfrage gar nicht bis zur Datenbank.
  */
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Die Anmeldeseite und ihr Endpunkt müssen offen bleiben.

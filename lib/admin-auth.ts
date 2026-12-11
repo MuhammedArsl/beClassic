@@ -6,7 +6,7 @@
  * Cookie ausgestellt — der Server muss dafür nichts vorhalten.
  *
  * Alle Funktionen nutzen ausschliesslich die Web-Crypto-API, damit sie
- * auch in der Middleware (Edge-Runtime) laufen.
+ * überall laufen — im Proxy wie in den Routen.
  *
  * >>> EINRICHTEN — in .env.local:
  *   ADMIN_PASSWORD=ein-langes-eigenes-passwort

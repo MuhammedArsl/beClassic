@@ -22,7 +22,7 @@ import { site } from '@/data/site'
  * Server-Actions des Dashboards.
  *
  * Alle Aktionen laufen ausschliesslich auf dem Server; der Zugang ist
- * bereits durch die Middleware abgesichert (siehe middleware.ts).
+ * bereits durch den Proxy abgesichert (siehe proxy.ts).
  *
  * Rückgabewert ist immer `ActionResult`, damit das Formular eine
  * Rückmeldung anzeigen kann, statt bei einem Fehler stumm zu bleiben.

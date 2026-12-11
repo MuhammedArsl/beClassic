@@ -9,7 +9,7 @@ import { buildIcs, icsFilename } from '@/lib/ics'
  * Kalender an, in Google Kalender geht sie über „Einstellungen →
  * Importieren“ hinein.
  *
- * Der Zugang ist über die Middleware geschützt (Pfad /api/admin/*).
+ * Der Zugang ist über den Proxy geschützt (Pfad /api/admin/*).
  */
 export async function GET(
   _request: Request,
