@@ -1,0 +1,27 @@
+name: Homepage build check
+
+on:
+  push:
+    branches:
+      - booking-2027-integration
+
+permissions:
+  contents: read
+
+jobs:
+  preview-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Cloudflare preview build (no deployment)
+        run: npm run cf:build
+      - name: TypeScript validation
+        run: npm run typecheck
